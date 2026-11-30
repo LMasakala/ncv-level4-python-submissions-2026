@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 4 Tutorial | PLDC & Problem Solving</title>
+<style>
+:root{--navy:#005596;--dark:#1B2A41;--gold:#FDB515;--goldlight:#FFF5D6;--green:#1E8E3E;--greenlight:#E6F4EA;--red:#C3092B;--blue:#EEF5FA;--ink:#1d2530;--muted:#5b6675;--line:#d5dde6;--bg:#f6f8fb;--purple:#6B3FC9;--purplelight:#F5F0FF}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif}
+header{background:var(--dark);color:white;padding:14px 20px;position:sticky;top:0;z-index:5;display:flex;gap:15px;align-items:center;flex-wrap:wrap}
+header b{color:var(--gold)}nav{display:flex;gap:7px;flex-wrap:wrap}nav a{color:#dce8f5;text-decoration:none;border:1px solid #52647d;border-radius:20px;padding:4px 10px;font-size:.88rem}
+main{max-width:1100px;margin:auto;padding:22px 18px 60px}.hero{background:linear-gradient(120deg,#fff,var(--blue));border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:18px}
+h1{color:var(--navy);font-size:2rem;margin:.2rem 0}.sub{color:var(--muted);font-size:1.08rem}.chip{display:inline-block;background:var(--navy);color:#fff;padding:3px 10px;border-radius:20px;font-size:.8rem;font-weight:700}.gold{background:var(--gold);color:var(--dark)}
+.card{background:white;border:1px solid var(--line);border-radius:13px;padding:18px;margin:15px 0;box-shadow:0 2px 7px #1b2a410b}.card h2{color:var(--navy);margin:0 0 10px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stage{border:1px solid #c8d8e8;border-top:5px solid var(--navy);border-radius:11px;padding:13px;background:#fff}.stage .num{font-size:.78rem;color:var(--muted);font-weight:800}.stage h3{margin:3px 0;color:var(--navy)}.stage p{margin:5px 0}
+.analogy{background:var(--goldlight);border-left:6px solid var(--gold);border-radius:9px;padding:12px 15px;margin:12px 0}.key{background:var(--blue);border-left:6px solid var(--navy);padding:12px 15px;border-radius:9px;margin:12px 0}
+.task{border:2px solid var(--green);background:#fbfffc}.task h2{color:var(--green)}.challenge{border:2px dashed var(--red)}.challenge h2{color:var(--red)}
+button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:8px 13px;background:var(--navy);color:#fff;margin:4px 3px 4px 0}button.alt{background:white;color:var(--navy);border:1px solid var(--navy)}button.green{background:var(--green)}
+.reveal{display:none;background:var(--greenlight);padding:12px;border-radius:8px;margin-top:8px}.reveal.show{display:block}
+.q{padding:12px;border:1px solid var(--line);border-radius:9px;margin:10px 0;background:#fff}.q button{display:block;width:100%;text-align:left;background:#f7f9fc;color:var(--ink);border:1px solid #c5d0dc}.q button.correct{background:var(--greenlight);border-color:var(--green)}.q button.wrong{background:#FDECEE;border-color:var(--red)}
+label{display:block;font-weight:600;margin:8px 0 4px}textarea,input[type=text]{width:100%;padding:9px;border:1px solid #9fb0c2;border-radius:7px;font:inherit}
+.presenter{background:var(--purplelight);border:1px solid #c9b8f0;border-left:6px solid var(--purple);padding:12px;border-radius:9px;margin:12px 0}
+.presenter summary{font-weight:800;color:var(--purple);cursor:pointer}.small{font-size:.88rem;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:10px 0}th,td{border:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}th{background:var(--navy);color:white}
+footer{text-align:center;color:var(--muted);padding:25px}
+@media(max-width:760px){.grid,.grid3{grid-template-columns:1fr}h1{font-size:1.6rem}}
+@media print{header,button{display:none!important}.reveal{display:block}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><strong>LEVEL 4 <b>·</b> DIGITAL SKILLS TUTORIAL</strong><nav>
+<a href="#start">Start</a><a href="#pldc">PLDC phases</a><a href="#problem">Problem solving</a><a href="#practice">Activities</a><a href="#quiz">Knowledge check</a>
+</nav></header>
+<main>
+<section class="hero" id="start">
+<span class="chip">TUTORIAL</span> <span class="chip gold">LEVEL 4</span>
+<h1>Program Development Life Cycle (PLDC) & Problem Solving</h1>
+<p class="sub">Understand how a computer program is planned, created, checked and improved — and why problem solving helps us reach useful solutions.</p>
+<div class="grid">
+<div><b>Learning outcomes</b><ul><li>Describe the phases of the PLDC.</li><li>Describe the purpose of problem solving in leading to solutions.</li></ul></div>
+<div><b>By the end, you should be able to:</b><ul><li>Put the phases in a logical order.</li><li>Explain what happens in each phase.</li><li>Explain why a problem must be understood before choosing a solution.</li></ul></div>
+</div>
+</section>
+
+<section class="card">
+<h2>1. Start with a familiar situation</h2>
+<p>Imagine that your college wants a simple <b>student attendance program</b>. At the moment, the lecturer records attendance on paper. It is difficult to calculate attendance totals and find students who have missed classes.</p>
+<div class="analogy"><b>Think about it:</b> Would you immediately start writing computer code? No. First, you must understand the problem, decide what the program must do, plan it, create it and check that it works.</div>
+<p><b>Key idea:</b> The PLDC is an organised process used to develop a program from an identified need or problem into a working solution.</p>
+</section>
+
+<section class="card" id="pldc">
+<h2>2. Describe the phases of the PLDC</h2>
+<p>The phases below show a common, logical sequence for developing a program. Organisations and textbooks may use slightly different names or combine some phases, but the main activities remain similar.</p>
+<div class="grid3">
+<div class="stage"><span class="num">PHASE 1</span><h3>Problem definition / planning</h3><p>Identify the problem, why a program is needed, its objectives, scope, resources and time required.</p><p><b>Attendance example:</b> Identify that paper registers make it difficult to calculate attendance.</p></div>
+<div class="stage"><span class="num">PHASE 2</span><h3>Requirements analysis</h3><p>Gather and study the users' needs. Establish what information goes into the program, what it must do and what results it must produce.</p><p><b>Example:</b> The lecturer needs to capture student names, dates and attendance, then view totals.</p></div>
+<div class="stage"><span class="num">PHASE 3</span><h3>Program design</h3><p>Plan how the program will work before coding. This may include algorithms, flowcharts, pseudocode, screen layouts and data structures.</p><p><b>Example:</b> Draw the steps for capturing a student and calculating attendance.</p></div>
+<div class="stage"><span class="num">PHASE 4</span><h3>Development / coding</h3><p>Write the instructions using a programming language. Build the functions according to the design.</p><p><b>Example:</b> Code the screens and calculation that records attendance.</p></div>
+<div class="stage"><span class="num">PHASE 5</span><h3>Testing and debugging</h3><p>Run the program using test data. Find errors, correct them and check that the program produces the expected results.</p><p><b>Example:</b> Test whether attendance totals are correct and fix calculation errors.</p></div>
+<div class="stage"><span class="num">PHASE 6</span><h3>Implementation</h3><p>Install or release the completed program for users. Provide instructions or training and move into actual use.</p><p><b>Example:</b> Install the attendance program and show lecturers how to use it.</p></div>
+<div class="stage"><span class="num">PHASE 7</span><h3>Maintenance and evaluation</h3><p>Monitor the program after release. Fix problems, improve performance and update it when users' needs change.</p><p><b>Example:</b> Add a report that identifies students below the required attendance level.</p></div>
+</div>
+<div class="key"><b>Remember the order:</b> Define/plan → Analyse → Design → Develop/code → Test/debug → Implement → Maintain/evaluate.</div>
+<details class="presenter"><summary>Lecturer tip — explain it simply</summary><p>Use the attendance-program scenario throughout the lesson. Ask learners what the college needs before revealing each phase. Emphasise that testing is not the same as maintenance: testing happens before release (and may also happen later), while maintenance continues after implementation.</p></details>
+</section>
+
+<section class="card">
+<h2>3. PLDC as a journey</h2>
+<table><tr><th>Question to ask</th><th>PLDC phase</th></tr>
+<tr><td>What problem are we trying to solve?</td><td>Problem definition / planning</td></tr>
+<tr><td>What exactly must the program do?</td><td>Requirements analysis</td></tr>
+<tr><td>How will the program be organised?</td><td>Program design</td></tr>
+<tr><td>How will we turn the plan into instructions?</td><td>Development / coding</td></tr>
+<tr><td>Does it work correctly?</td><td>Testing and debugging</td></tr>
+<tr><td>How will users start using it?</td><td>Implementation</td></tr>
+<tr><td>How will it stay useful over time?</td><td>Maintenance and evaluation</td></tr></table>
+</section>
+
+<section class="card" id="problem">
+<h2>4. The purpose of problem solving</h2>
+<p><b>Problem solving</b> is a logical process of identifying a problem, understanding its causes, considering possible solutions, choosing the most suitable solution and checking whether it works.</p>
+<div class="analogy"><b>Everyday example:</b> Your phone battery runs out before the end of the day. You do not immediately buy a new phone. You check what is using the battery, consider options such as reducing screen brightness or replacing an old battery, choose an option and see whether it helps.</div>
+<h3>Why do we use problem solving?</h3>
+<ul>
+<li><b>To understand the real problem:</b> It helps us identify what is wrong instead of guessing.</li>
+<li><b>To find the cause:</b> It helps us investigate why the problem is happening.</li>
+<li><b>To generate options:</b> It encourages us to consider more than one possible solution.</li>
+<li><b>To make informed decisions:</b> We can compare solutions based on cost, time, resources and usefulness.</li>
+<li><b>To avoid wasting resources:</b> Planning reduces unnecessary work, money and time.</li>
+<li><b>To achieve the required result:</b> It helps us select and apply a solution that addresses the problem.</li>
+<li><b>To evaluate and improve:</b> We check whether the solution worked and make changes if necessary.</li>
+</ul>
+<div class="key"><b>In program development:</b> Problem solving makes sure that a program is created to meet a real user need. It guides the developer from understanding the problem to designing, testing and improving a suitable solution.</div>
+</section>
+
+<section class="card">
+<h2>5. A simple problem-solving process</h2>
+<div class="grid">
+<div class="stage"><h3>1. Identify the problem</h3><p>State clearly what is wrong or what needs to improve.</p></div>
+<div class="stage"><h3>2. Analyse the problem</h3><p>Collect information and identify the causes, users and requirements.</p></div>
+<div class="stage"><h3>3. Generate possible solutions</h3><p>Think of different ways to solve the problem.</p></div>
+<div class="stage"><h3>4. Evaluate and choose</h3><p>Compare the options and select the most suitable one.</p></div>
+<div class="stage"><h3>5. Implement the solution</h3><p>Put the selected solution into action.</p></div>
+<div class="stage"><h3>6. Evaluate the result</h3><p>Check whether the problem has been solved. Improve the solution if needed.</p></div>
+</div>
+<p class="small">These are general problem-solving steps. They support the PLDC, especially the early planning and analysis work, and continue through testing and improvement.</p>
+</section>
+
+<section class="card task" id="practice">
+<h2>6. Learner activity — solve the college problem</h2>
+<p><b>Scenario:</b> Lecturers spend too much time calculating student attendance manually. Sometimes totals are incorrect.</p>
+<ol>
+<li>Write a clear statement of the problem.</li>
+<li>Identify two pieces of information you would collect before developing a program.</li>
+<li>Suggest two features the attendance program should have.</li>
+<li>Explain why the program must be tested before lecturers use it.</li>
+<li>Name the PLDC phase in which the program is made available to lecturers.</li>
+</ol>
+<label for="a1">1. What is the problem?</label><textarea id="a1" rows="2" placeholder="Type your answer..."></textarea>
+<label for="a2">2. What information should be collected?</label><textarea id="a2" rows="2" placeholder="Type your answer..."></textarea>
+<label for="a3">3. Suggest two program features.</label><textarea id="a3" rows="2" placeholder="Type your answer..."></textarea>
+<label for="a4">4. Why is testing important?</label><textarea id="a4" rows="2" placeholder="Type your answer..."></textarea>
+<label for="a5">5. Which phase makes the program available to users?</label><input id="a5" type="text" placeholder="Your answer...">
+<details class="presenter"><summary>Suggested answers for lecturer</summary>
+<ol><li>Manual attendance calculations take time and can produce incorrect totals.</li><li>Student names/numbers, class dates, attendance records, current register process, user needs.</li><li>Capture attendance; calculate totals; produce attendance reports; search for a student.</li><li>Testing finds errors and checks that the program gives accurate results before use.</li><li>Implementation.</li></ol>
+<p>Accept other reasonable answers. Learners should explain their thinking, not merely copy keywords.</p></details>
+</section>
+
+<section class="card challenge" id="quiz">
+<h2>7. Knowledge check — choose the best answer</h2>
+<p>Choose one answer for each question. Feedback will appear immediately.</p>
+<div class="q" data-answer="1"><b>1. In which phase are users' needs gathered and studied?</b>
+<button>Program design</button><button>Requirements analysis</button><button>Implementation</button><div class="feedback small"></div></div>
+<div class="q" data-answer="2"><b>2. In which phase are instructions written in a programming language?</b>
+<button>Maintenance</button><button>Testing</button><button>Development / coding</button><div class="feedback small"></div></div>
+<div class="q" data-answer="0"><b>3. What is the main purpose of testing?</b>
+<button>To find errors and check that the program works as expected</button><button>To advertise the program</button><button>To identify the college's budget</button><div class="feedback small"></div></div>
+<div class="q" data-answer="1"><b>4. Which activity is part of maintenance?</b>
+<button>Writing the first problem statement only</button><button>Fixing problems and updating the program after release</button><button>Choosing a programming language before analysis</button><div class="feedback small"></div></div>
+<div class="q" data-answer="2"><b>5. Why is problem solving important?</b>
+<button>It guarantees that no program will ever have errors</button><button>It removes the need to understand users</button><button>It helps identify a problem, compare options and choose a suitable solution</button><div class="feedback small"></div></div>
+<div class="q" data-answer="0"><b>6. Which sequence is in the correct order?</b>
+<button>Define → Analyse → Design → Code → Test → Implement → Maintain</button><button>Code → Implement → Define → Test → Analyse</button><button>Maintain → Design → Define → Code → Analyse</button><div class="feedback small"></div></div>
+<button class="green" id="score">Show my score</button><b id="scoreout" aria-live="polite"></b>
+</section>
+
+<section class="card">
+<h2>8. Summary — what you should remember</h2>
+<ul><li>The PLDC is a structured process for developing a program.</li><li>Its common phases are problem definition/planning, requirements analysis, design, development/coding, testing/debugging, implementation, and maintenance/evaluation.</li><li>Each phase has a purpose and contributes to producing a useful and reliable program.</li><li>Problem solving helps us understand the real problem, investigate causes, consider options, choose a suitable solution, put it into action and evaluate the result.</li></ul>
+<div class="analogy"><b>Exit question:</b> If a program works well today but users later need a new report, which PLDC phase helps the developer improve it? Explain your answer in one or two sentences.</div>
+</section>
+<footer>Level 4 learning resource · PLDC and problem solving</footer>
+</main>
+<script>
+document.querySelectorAll('.q').forEach(q=>{
+ const correct=Number(q.dataset.answer),buttons=[...q.querySelectorAll('button')],fb=q.querySelector('.feedback');
+ buttons.forEach((b,i)=>b.addEventListener('click',()=>{
+  buttons.forEach(x=>x.classList.remove('correct','wrong'));
+  b.classList.add(i===correct?'correct':'wrong');
+  fb.textContent=i===correct?'Correct. Well done!': 'Not quite. Review the explanation and try again. Correct answer: '+buttons[correct].textContent+'.';
+  q.dataset.picked=i;
+ }));
+});
+document.getElementById('score').addEventListener('click',()=>{
+ const qs=[...document.querySelectorAll('.q')];let n=0,done=0;
+ qs.forEach(q=>{if(q.dataset.picked!==undefined){done++;if(Number(q.dataset.picked)===Number(q.dataset.answer))n++;}});
+ document.getElementById('scoreout').textContent='  Score: '+n+'/'+qs.length+' ('+done+' answered).';
+});
+</script>
+</body></html>
